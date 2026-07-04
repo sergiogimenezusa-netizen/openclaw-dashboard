@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OpenClaw Ops Dashboard</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <p class="eyebrow">OpenClaw</p>
+          <h1>Ops Dashboard</h1>
+        </div>
+        <nav class="menu">
+          <a href="#overview">Overview</a>
+          <a href="#models">Models</a>
+          <a href="#usage">Usage</a>
+          <a href="#events">Events</a>
+          <a href="#actions">Actions</a>
+        </nav>
+        <div class="sidebar-note">
+          Primer panel operativo local.
+          <br />
+          No reemplaza el runbook.
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="hero" id="overview">
+          <div>
+            <p class="eyebrow">Local operator surface</p>
+            <h2 id="overall-label">Loading status</h2>
+            <p id="generated-at" class="muted">Fetching current state...</p>
+          </div>
+          <div class="hero-actions">
+            <button id="refresh-button" class="primary">Refresh</button>
+            <button id="scan-button">Scan Events</button>
+          </div>
+        </header>
+
+        <section class="grid top-grid">
+          <article class="card status-card">
+            <h3>Gateway</h3>
+            <div id="gateway-badges" class="badges"></div>
+            <dl id="gateway-meta" class="meta-list"></dl>
+          </article>
+
+          <article class="card status-card">
+            <h3>Supervisor</h3>
+            <dl id="supervisor-meta" class="meta-list"></dl>
+          </article>
+
+          <article class="card status-card">
+            <h3>Auth</h3>
+            <dl id="auth-meta" class="meta-list"></dl>
+          </article>
+        </section>
+
+        <section class="card" id="models">
+          <div class="section-head">
+            <h3>Agent Routing</h3>
+            <p class="muted">Primary and fallback chains as currently loaded.</p>
+          </div>
+          <div id="models-grid" class="models-grid"></div>
+        </section>
+
+        <section class="grid mid-grid">
+          <article class="card" id="usage">
+            <div class="section-head">
+              <h3>Usage Today</h3>
+              <p id="usage-date" class="muted"></p>
+            </div>
+            <div id="usage-totals" class="metric-strip"></div>
+            <div class="split">
+              <div>
+                <h4>By Agent</h4>
+                <div id="usage-agents" class="stack-list"></div>
+              </div>
+              <div>
+                <h4>By Model</h4>
+                <div id="usage-models" class="stack-list"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" id="actions">
+            <div class="section-head">
+              <h3>Actions</h3>
+              <p class="muted">Safe operator commands with visible output.</p>
+            </div>
+            <div class="action-list">
+              <button id="restart-button">Run Restart Check</button>
+            </div>
+            <pre id="action-output" class="console">No action run yet.</pre>
+          </article>
+        </section>
+
+        <section class="grid bottom-grid">
+          <article class="card" id="events">
+            <div class="section-head">
+              <h3>Recent Events</h3>
+              <p class="muted">Last 72 hours from the local ops event log.</p>
+            </div>
+            <div id="events-list" class="timeline"></div>
+          </article>
+
+          <article class="card">
+            <div class="section-head">
+              <h3>Current Issues</h3>
+              <p class="muted">Warnings and critical findings from the live health state.</p>
+            </div>
+            <div id="issues-list" class="timeline"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+  </html>
